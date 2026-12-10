@@ -7,10 +7,30 @@ import posthog from "posthog-js";
  * - Page views (including client-side route changes), clicks via autocapture, scroll depth and heatmaps.
  * - Respects Do Not Track.
  * - Named `link_click` events for the clicks worth comparing: case studies, case-study tabs, contact links, back to top.
+ * - Owner opt-out: open likita.dev/?notrack once on a device and that browser is ignored from then on.
+ *   likita.dev/?track turns tracking back on. The flag is the only thing stored, and only for the owner.
  */
 const LIVE = typeof window !== "undefined" && /(^|\.)likita\.dev$/.test(window.location.hostname);
+const OPT_OUT_KEY = "likita-notrack";
 
-if (LIVE) {
+function ownerOptedOut(): boolean {
+  try {
+    const url = new URL(window.location.href);
+    const params = url.searchParams;
+    if (params.has("notrack") || params.has("track")) {
+      if (params.has("notrack")) localStorage.setItem(OPT_OUT_KEY, "1");
+      else localStorage.removeItem(OPT_OUT_KEY);
+      params.delete("notrack");
+      params.delete("track");
+      history.replaceState(history.state, "", url.pathname + (params.size ? `?${params}` : "") + url.hash);
+    }
+    return localStorage.getItem(OPT_OUT_KEY) === "1";
+  } catch {
+    return false;
+  }
+}
+
+if (LIVE && !ownerOptedOut()) {
   try {
     posthog.init("phc_xKjXuPbE6jQxQQNDq9kjrFzSyoRSrmDjwQbEuqo9WSmP", {
       api_host: "https://us.i.posthog.com",
