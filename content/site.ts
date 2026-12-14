@@ -28,7 +28,7 @@ export const site = {
   },
 
   works: { eyebrow: "SELECTED WORKS", cta: "View Project", all: "View all works" },
-  projectsPage: { titleLead: "/SELECTED ", titleEmphasis: "WORKS", years: "2023 - 2026", cta: "View Project" },
+  projectsPage: { titleLead: "/SELECTED ", titleEmphasis: "WORKS", years: "2024 - 2026", cta: "View Project" },
 
   aboutPage: {
     titleLead: "/BEHIND",
