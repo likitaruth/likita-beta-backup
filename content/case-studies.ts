@@ -91,26 +91,22 @@ const crmAgent: CaseStudy = {
           "The subtitle sets the contract before the first message: “You'll review all changes before they're applied.” The same line sits under the composer for the whole conversation.",
         ] },
         cr("entry", "Full desktop CRM view of Monetary transactions with the CRM Assistant open at the side: How can I help you today? A short explanation that all changes are reviewed, four popular actions (Create a lead, Tag selected leads, Find a record, Summarize view), and a note that changes are applied only after approval"),
-        { type: "text", body: ["Status is always visible in the header. Supported skills are the starting points. The approval promise sits under every message."] },
         { type: "text", eyebrow: "understand · resolve & validate", heading: "Never guess which record. Ask, with the details that tell them apart.", body: [
           "The assistant pulls the intent and the details already given (“Warm lead”, “Manar Alshami”), then searches only records the user is allowed to see. Two matches share a name and an email, so the assistant shows both with their lead IDs and waits. Search again is there if neither is right.",
           "Once the user chooses, the assistant restates the selection and checks the tag and the user's permission before preparing anything. It asks only for what's missing or unclear.",
         ] },
         cr("request", "Desktop CRM view with the CRM Assistant open: the user asks to add the Warm lead tag to Manar Alshami, the header reads Thinking, and a Searching CRM records progress card is shown"),
         cr("resolve", "Desktop CRM view with the CRM Assistant open: two Manar Alshami leads with IDs LD-1042 and LD-1187, a Needs your choice status and a Search again button"),
-        { type: "text", body: ["Request: “Thinking…” in the header, and what it's searching for, named. Resolve: “Needs your choice” tells the user the assistant is waiting for them. The lead ID is the deciding detail, and there is a way out."] },
         { type: "text", eyebrow: "approve · review", heading: "The user sees the exact change before anything runs.", body: [
           "Review change works like a receipt before paying: Will change (lead with ID, tag), then Impact (“The tag will be added”, “This lead does not already have this tag”). The duplicate check prevents a no-op that would still clutter the audit log. Nothing runs until Add tag is clicked.",
         ] },
         cr("validate", "Desktop CRM view with the CRM Assistant open: a You selected card for Manar Alshami LD-1042 with an Add tag Warm lead line and a Validating tag and permissions progress card"),
         cr("review", "Desktop CRM view with the CRM Assistant open: a Review change card showing the lead, the tag, the impact checks and Cancel and Add tag buttons"),
-        { type: "text", body: ["Validate: the choice is restated with its ID, and permission is checked before the review, not after. Review: what will change, the checks already run, and approval as one explicit click."] },
         { type: "text", eyebrow: "execute · complete", heading: "An honest result, with undo first.", body: [
           "Progress is real, with a percentage and “Please don't close this panel.” The result card offers Undo, Open lead and Add another: reverse it, verify it, or keep going.",
         ] },
         cr("progress", "Desktop CRM view with the CRM Assistant open: an Updating CRM progress bar at 80 percent with Please don't close this panel"),
         cr("done", "Desktop CRM view with the CRM Assistant open: Tag added successfully, with Undo, Open lead and Add another buttons"),
-        { type: "text", body: ["Execute: “Adding tag” names the action, and progress matches the work. Complete: stated plainly, with Undo as the first option offered."] },
         { type: "text", eyebrow: "recover · denied state", heading: "A permission error that tells you what to do next.", body: [
           "The status reads Incomplete, because the request is unfinished, not broken. The card explains why in plain language and offers What you can do: request update permission, or choose a different lead.",
           "The assistant never retries with elevated access and never hints at a workaround. The same rule holds for every failure: say what happened, say what's still safe, and offer a next step.",
@@ -125,35 +121,24 @@ const crmAgent: CaseStudy = {
           { kicker: "Conversation", title: "Earlier turns in this session", lines: ["Records already chosen, tags already used. Resolves follow-ups like “the same tag” or “her”, and powers Add another."] },
           { kicker: "Page · v1.1", title: "Current module and selected rows", lines: ["Once the CRM exposed them. Ranks “Popular actions on this page” and pre-fills “Tag selected leads”. It's shown as a chip the user can remove, never applied silently."] },
         ] },
-        { type: "text", body: ["Why page context came later: the first release couldn't read page state, so it relied on explicit @ mentions. Page context shipped in v1.1 as visible, removable chips, so the same “explicit scope” rule still applied."] },
-        { type: "text", eyebrow: "example · context in action", heading: "A follow-up request, resolved from context and shown for review.", body: ["After tagging Manar, the agent types a short follow-up. The assistant fills the gaps from context and shows which context it used, so the user can check it before approving. This is an illustrative conversation built for this case study, not a screenshot."] },
-        { type: "cards", cols: 2, items: [
-          { kicker: "Agent", title: "“Add the same tag to Omar too”", lines: ["The assistant replies: “Using Warm lead from earlier. I found one Omar you can update.” Context used: tag from this chat, Omar → 1 match in your unit, leads.update ✓."] },
-          { kicker: "Review change", title: "Lead Omar Haddad (LD-2210) · Tag Warm lead", lines: ["✓ Omar doesn't have this tag yet. Cancel / Add tag. Changes are applied only after your approval."] },
-          { kicker: "Conversation context", lines: ["“The same tag” is resolved from the previous turn and named back to the user, not assumed silently."] },
-          { kicker: "Account context", lines: ["The search is limited to records in the agent's business unit. Exactly one match, so no choice is needed. Two matches would bring back the “Needs your choice” step."] },
-          { kicker: "Permission context", lines: ["Checked before the review appears, so the user never approves something that will fail."] },
-          { kicker: "Record context · still the user's call", lines: ["Omar's current tags power the impact check. Context shortened the conversation from four turns to one. It didn't remove the review."] },
-        ] },
       ],
     },
     think: {
       intro: crIntro,
       blocks: [
-        { type: "text", eyebrow: "before / after", heading: "Small tasks, many screens. Now one sentence, one review, one click.", body: ["Changing CRM data used to mean hunting across screens with no safety net."] },
         { type: "cards", cols: 2, items: [
-          { kicker: "Without the agent", title: "Small tasks, many screens.", list: ["Open Leads, search by name (agent)", "Guess which of two same-name records is right (risk)", "Open the record, find the tags field (agent)", "Hit a permission error with no next step (dead end)", "No easy way to undo a wrong change (irreversible)"], lines: ["A single tag took six clicks across three screens."] },
-          { kicker: "With CRM Agent", title: "One sentence, one review, one click.", list: ["Type “Add the Warm lead tag to Manar Alshami” (agent)", "Find matching records the agent may see (AI)", "Ask which one when names collide (clarify)", "Show exactly what will change, then wait (approve)", "Execute, report truthfully, offer undo (system)"], lines: ["The model interprets. The CRM decides what's allowed. The person approves."] },
+          { kicker: "Without the agent", title: "Small tasks, many screens.", lines: ["A single tag took six clicks across three screens."] },
+          { kicker: "With CRM Agent", title: "One sentence, one review, one click.", lines: ["The model interprets. The CRM decides what's allowed. The person approves."] },
         ] },
         { type: "pull", heading: "Design challenge", text: "How might we let agents change CRM data in plain language, without ever changing the wrong record, skipping a permission or hiding what happened?" },
         { type: "text", eyebrow: "constraints", heading: "Designed for what the system could actually guarantee.", body: ["The biggest constraint reshaped the product: the first release couldn't see what the user was looking at. Every other decision followed from being honest about that."] },
         { type: "cards", cols: 2, items: [
-          { kicker: "Technical limit", title: "No page context in the first release", lines: ["The assistant couldn't read the current module, filters, selected rows or business unit. Assuming them would mean guessing.", "Design response: context chips were dropped. Every record is named explicitly with @ mentions, and shortcuts became universal skills."] },
-          { kicker: "Data", title: "Duplicate names everywhere", lines: ["Brokerage CRMs hold many records with the same name, sometimes the same email, across business units.", "Design response: the assistant never picks. With more than one match it shows each record with its lead ID and asks the user to choose."] },
-          { kicker: "Security", title: "Permissions can't be bypassed by chat", lines: ["A chat box is a new door into the CRM. It must not let anyone do what the normal UI wouldn't.", "Design response: search only returns records the user can see. Every skill names its permission, and access is checked before the review step."] },
-          { kicker: "Architecture", title: "The CRM is the system of record", lines: ["The model can't write to the database. Only existing CRM APIs can.", "Design response: skills map to CRM operations. The model fills in a structured request, and the application executes it."] },
-          { kicker: "Technical limit", title: "Model latency", lines: ["Understanding and resolving a request took 2–5 seconds. Silence for that long feels broken.", "Design response: truthful progress. Each stage (searching, validating, updating) is named while it runs."] },
-          { kicker: "Business priority", title: "Start safe, then expand", lines: ["Leadership wanted batch operations and password resets. Security asked for a slower rollout.", "Design response: the MVP launched with low-risk skills first. Restricted operations need extra confirmation and carry a risk level."] },
+          { kicker: "Technical limit", title: "No page context in the first release", lines: ["Design response: context chips were dropped. Every record is named explicitly with @ mentions, and shortcuts became universal skills."] },
+          { kicker: "Data", title: "Duplicate names everywhere", lines: ["Design response: the assistant never picks. With more than one match it shows each record with its lead ID and asks the user to choose."] },
+          { kicker: "Security", title: "Permissions can't be bypassed by chat", lines: ["Design response: search only returns records the user can see. Every skill names its permission, and access is checked before the review step."] },
+          { kicker: "Architecture", title: "The CRM is the system of record", lines: ["Design response: skills map to CRM operations. The model fills in a structured request, and the application executes it."] },
+          { kicker: "Technical limit", title: "Model latency", lines: ["Design response: truthful progress. Each stage (searching, validating, updating) is named while it runs."] },
+          { kicker: "Business priority", title: "Start safe, then expand", lines: ["Design response: the MVP launched with low-risk skills first. Restricted operations need extra confirmation and carry a risk level."] },
         ] },
         { type: "text", eyebrow: "principles", heading: "The rules every screen had to follow.", body: [] },
         { type: "cards", cols: 3, items: [
@@ -164,14 +149,13 @@ const crmAgent: CaseStudy = {
           { n: "05", title: "Built-in recovery", lines: ["Undo and next steps are part of the flow, not an afterthought."] },
         ] },
         { type: "text", eyebrow: "sequence · execution model", heading: "Seven steps, each visible, two of them owned by the user.", body: [
-          "Understand → Resolve → Validate → Check access → Review → Approve → Execute. Review and Approve belong to the user.",
-          "The header status is one vocabulary for the whole system: Available, Thinking…, Needs your choice, Review details, Ready for your review, Adding tag, Complete, Incomplete. Blue means the user's turn or active work, amber means waiting or unfinished, green means done.",
+          "Understand → Resolve → Validate → Check access → Review → Approve → Execute. Review and Approve belong to the user."
         ] },
         { type: "text", eyebrow: "iterations · three shifts", heading: "Three shifts that shaped the shipped product.", body: [] },
         { type: "cards", cols: 3, items: [
-          { n: "Shift 1", title: "Chatbot → command layer", lines: ["The first concept answered anything and acted on anything.", "What we learned: free-form actions couldn't be validated or audited. Skills with contracts could."] },
-          { n: "Shift 2", title: "Assumed context → explicit scope", lines: ["Early designs showed automatic context chips (“on: Leads, 3 selected”).", "What we learned: the first release couldn't read page state, so chips were dropped and @ mentions became the source of truth."] },
-          { n: "Shift 3 · shipped", title: "Open prompt → skills", lines: ["“How can I help?” on an empty panel.", "What we learned: in pilot logs, 1 in 3 first messages asked for something unsupported. Listing skills fixed that."] },
+          { n: "Shift 1", title: "Chatbot → command layer", lines: ["What we learned: free-form actions couldn't be validated or audited. Skills with contracts could."] },
+          { n: "Shift 2", title: "Assumed context → explicit scope", lines: ["What we learned: the first release couldn't read page state, so chips were dropped and @ mentions became the source of truth."] },
+          { n: "Shift 3 · shipped", title: "Open prompt → skills", lines: ["What we learned: in pilot logs, 1 in 3 first messages asked for something unsupported. Listing skills fixed that."] },
         ] },
         { type: "text", eyebrow: "ownership · mine vs ours", heading: "Which decisions I made, and which ones the team made.", body: [] },
         { type: "cards", cols: 2, items: [
@@ -188,8 +172,6 @@ const crmAgent: CaseStudy = {
         { type: "text", eyebrow: "trade-offs · what it cost", heading: "Safety over speed, on purpose.", body: [] },
         { type: "cards", cols: 2, items: [
           { kicker: "Chose", title: "Review every change", lines: ["Over: one-shot execution.", "Cost: one extra click per task, in return for zero silent mistakes."] },
-          { kicker: "Chose", title: "Ask on duplicates", lines: ["Over: picking the most likely match.", "Cost: an extra turn when names collide."] },
-          { kicker: "Chose", title: "Explicit @ mentions", lines: ["Over: inferring from the page.", "Cost: more typing until page context arrived."] },
           { kicker: "Chose", title: "A small set of skills", lines: ["Over: an assistant that tries anything.", "Cost: some requests get “not supported yet”, but nothing fails silently."] },
         ] },
       ],
@@ -617,7 +599,6 @@ const clientzone: CaseStudy = {
           { n: "4", kicker: "Dashboard", title: "What changed recently.", lines: ["Deposits, new accounts and password changes, newest first."] },
         ] },
         { type: "text", eyebrow: "dashboard · prioritisation", heading: "A homepage that explains the client's situation before offering navigation.", body: [
-          "The dashboard reads top to bottom as four questions. Where do I stand? Summary cards show total balance (with change versus last week), wallet balance, and how many real and demo accounts the client holds. What can I do? Quick actions cover funding, creating an account, opening the wallet and viewing accounts. What do I have? An accounts overview lists each MT5 account with balance, currency, credit, leverage and type. What changed? A recent-activity feed shows deposits, new accounts, wallet updates and password changes.",
           "Help is always within reach, in the header and on the dashboard. Money questions are often urgent, so support shouldn't be hidden behind a menu.",
         ] },
         { type: "text", eyebrow: "trading accounts · clear choices", heading: "Creating an account without leaving the page.", body: [
@@ -625,7 +606,6 @@ const clientzone: CaseStudy = {
           "The accounts structure had to hold account numbers, balances, leverage, groups, names and management actions without turning into a wall of fields. The overview shows the essentials, and details live one click deeper.",
         ] },
         cz("create-demo", "Create New Account drawer open over a blurred trading accounts page, with Demo Account selected and a required Select a demo group dropdown above a Submit button"),
-        { type: "text", body: ["The drawer keeps the accounts page visible behind it. Account type comes first, then only the field that type needs."] },
         cz("create-real", "Create New Account drawer with Real Account selected and a required Select a real group dropdown above a Submit button"),
         { type: "text", body: ["Switching to Real swaps the group list in place, with no new page."] },
         { type: "text", eyebrow: "wallet · trust in money flows", heading: "Deposits, withdrawals and history that work as one journey.", body: [
@@ -633,7 +613,6 @@ const clientzone: CaseStudy = {
           "Money moments get an explanation where people need it. The withdrawal page explains in plain words that the eligible amount is your free margin, and why it can be lower than net worth when positions are open. Person-to-person withdrawals carry a visible 2FA Required chip before the client starts, not as a surprise halfway through.",
         ] },
         cz("withdraw", "Wallet withdrawal page: a note explaining that the eligible amount is the free margin, an account selector, a Create a withdrawal request button, five account figure cards (balance, equity, credit, margin, free margin), and a person-to-person withdrawal panel marked 2FA Required above a history table"),
-        { type: "text", body: ["The rule is explained before the action. The client chooses the account first, there is one primary action, always top right, and extra security is flagged up front."] },
         cz("history", "Deposit history page with the breadcrumb Go back / Wallet / Deposit History, the balance, account and filter selectors, a Download button, and a table row of a 10,000 USD deposit marked Approved with View and Update Receipt actions"),
         { type: "text", body: ["A breadcrumb leads back to the wallet. Clients filter by account and status, see a status chip instead of plain text, and get follow-up actions on each transaction."] },
         cz("deposit", "Deposit with Kora modal over the blurred wallet page: a form with MT5 account number, currency, amount, payment method and description, and a Deposit Detail panel with card name, account number, card number and a QR code to scan"),
@@ -649,14 +628,13 @@ const clientzone: CaseStudy = {
           { n: "02", kicker: "Priority", title: "Weak prioritisation", lines: ["The homepage helped clients navigate to modules, but not understand their own account situation."] },
           { n: "03", kicker: "Hierarchy", title: "Inconsistent interaction hierarchy", lines: ["Primary actions, account details, financial figures and supporting tools looked too alike to tell apart quickly."] },
         ] },
-        { type: "text", eyebrow: "structure · before / after", heading: "From the CRM's modules to the client's questions.", body: ["The original screens weren't archived, so the before state is shown as a structural diagram rather than a screenshot."] },
+        { type: "text", eyebrow: "structure · before / after", heading: "From the CRM's modules to the client's questions.", body: [] },
         { type: "cards", cols: 2, items: [
           { kicker: "Before · mirrors the CRM", title: "Separate areas the client had to piece together themselves.", list: ["Account management (internal module)", "Wallet activities (internal module)", "Trading information (internal module)", "Utility functions (internal module)", "No summary, no shared patterns"] },
           { kicker: "After · reflects the client", title: "One summary first, then connected areas.", list: ["Dashboard: my balances, my accounts, my next actions, my recent activity", "Accounts: real and demo", "Wallet: deposit, withdraw and history", "Tools: supporting"] },
         ] },
         { type: "pull", heading: "Design challenge", text: "How might we turn a set of CRM modules into one portal that tells clients where they stand and what they can do next?" },
         { type: "text", eyebrow: "principle & scope", heading: "One principle, three areas.", body: [
-          "The client portal should reflect the client's world, not mirror the internal CRM's modules.",
           "Every layout decision was checked against it. Does this screen answer a client question (“how much do I have?”, “what happened to my deposit?”), or does it expose how the system is organised internally?",
         ] },
         { type: "cards", cols: 2, items: [
@@ -678,8 +656,6 @@ const clientzone: CaseStudy = {
         { type: "text", eyebrow: "trade-offs · what it cost", heading: "What each choice gave up.", body: [] },
         { type: "cards", cols: 2, items: [
           { kicker: "Chose", title: "Summary dashboard", lines: ["Over: a dashboard of shortcuts to every module.", "Cost: some modules are one click further away."] },
-          { kicker: "Chose", title: "Drawer for account creation", lines: ["Over: a separate page.", "Cost: less room, which works only while the form stays short."] },
-          { kicker: "Chose", title: "One wallet pattern", lines: ["Over: a layout tailored to each transaction type.", "Cost: some pages carry sections they barely need, in return for predictability."] },
           { kicker: "Chose", title: "Explain rules inline", lines: ["Over: help articles.", "Cost: more text on screen, but fewer “why can't I withdraw?” moments."] },
         ] },
       ],
@@ -696,15 +672,7 @@ const clientzone: CaseStudy = {
           { n: "04", title: "Figures + primary action", lines: ["Account figures as cards, with the main action top right."] },
           { n: "05", title: "History", lines: ["A table with status chips, filters, pagination and row actions."] },
         ] },
-        { type: "text", eyebrow: "components · shared parts", heading: "Reusable parts, grouped by job.", body: [] },
-        { type: "cards", cols: 2, items: [
-          { kicker: "Shell", list: ["Header with Add Deposit and Support", "Brand slot", "Notifications, help and profile"] },
-          { kicker: "Summary", list: ["Stat card", "Quick action card", "Activity row"] },
-          { kicker: "Data", list: ["Accounts table", "History table", "Status chip", "Filters and pagination"] },
-          { kicker: "Trust", list: ["Rule note", "2FA chip", "Required-field marker"] },
-          { kicker: "Overlay", list: ["Side drawer", "Segmented choice (Demo / Real)"] },
-        ] },
-        { type: "text", eyebrow: "evidence · what I'd measure", heading: "How the redesign's success should be judged.", body: ["I'm not claiming outcome metrics for this redesign. These are the signals I'd use."] },
+        { type: "text", eyebrow: "evidence · what I'd measure", heading: "How the redesign's success should be judged.", body: [] },
         { type: "cards", cols: 2, items: [
           { title: "Comprehension", lines: ["Can a client state their balance and account count from the dashboard alone?"] },
           { title: "Findability", lines: ["Time to reach a specific transaction or account detail."] },
