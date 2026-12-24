@@ -1,0 +1,81 @@
+/* Selected Works: two variants for review. Tokens and motion come from globals.css. */
+.wv-progress { position: absolute; left: 0; top: -1px; height: 2px; background: var(--accent-soft); }
+.works-progress.wv-progress[data-run="true"] { animation-duration: 6500ms; }
+.wv-media { transition: transform 900ms var(--ease-out-quint); }
+.wv-media[data-slug="crm-agent"] { transform: scale(1.22); }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .wa-stage:hover .wv-media, .wb-stage:hover .wv-media { transform: scale(1.03); }
+  .wa-stage:hover .wv-media[data-slug="crm-agent"], .wb-stage:hover .wv-media[data-slug="crm-agent"] { transform: scale(1.26); }
+}
+
+/* The square Northstar cover has a tonal seam above the laptop; this fades it out. */
+.wb-stage .wv-media[data-slug="northstar"]::after { content: ""; position: absolute; inset: 0 0 auto; height: 26%; background: linear-gradient(#15180f 48%, transparent 82%); }
+
+/* ── A: open index ── */
+.wa { --wa-t: clamp(24px, 7.4vw, 32px); display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; }
+.wa-stage { position: relative; display: block; overflow: hidden; border-radius: 22px; background: var(--card); aspect-ratio: 4 / 3; }
+.wa-list { display: flex; flex-direction: column; border-bottom: 1px solid var(--line); }
+.wa-row { position: relative; border-top: 1px solid var(--line); }
+.wa-head { display: flex; width: 100%; height: 68px; align-items: center; justify-content: space-between; gap: 16px; text-align: left; }
+/* The title is laid out at its open size and scaled down when closed, so opening never re-wraps it. */
+.wa-title { position: relative; font: 600 var(--wa-t)/1 var(--font-display); letter-spacing: -0.02em; white-space: nowrap; color: var(--fg-muted); transform: scale(0.56); transform-origin: 0 50%; transition: transform 600ms var(--ease-out-quint), color 300ms; }
+.wa-title i { display: inline-block; width: 0; opacity: 0; font-style: normal; color: var(--accent-soft); transition: width 600ms var(--ease-out-quint), opacity 300ms; }
+.wa-kind { font: 500 14px/1 var(--font-sans); color: var(--fg-subtle); white-space: nowrap; transition: color 300ms; }
+.wa-row:hover .wa-title, .wa-row[data-on="true"] .wa-title { color: var(--fg); }
+.wa-row[data-on="true"] .wa-title { transform: none; }
+.wa-row[data-on="true"] .wa-title i { width: 0.5em; opacity: 1; }
+.wa-row[data-on="true"] .wa-kind { color: var(--fg-muted); }
+.wa-body { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows 600ms var(--ease-out-quint), opacity 200ms; }
+.wa-body > div { overflow: hidden; min-height: 0; }
+.wa-row[data-on="true"] .wa-body { grid-template-rows: 1fr; opacity: 1; transition: grid-template-rows 600ms var(--ease-out-quint), opacity 400ms 160ms; }
+.wa-text { padding-top: 6px; font: 400 17px/1.6 var(--font-sans); color: var(--fg-muted); text-wrap: pretty; }
+.wa-fact { margin: 18px 0 26px; font: 400 15px/1.5 var(--font-sans); color: var(--fg-muted); }
+.wa-fact b { font-weight: 700; color: var(--fg); }
+.wa-body > div > a { margin-bottom: 28px; }
+@media (min-width: 1200px) {
+  .wa { --wa-t: 42px; grid-template-columns: 472px minmax(0, 1fr); gap: 52px; height: 580px; }
+  .wa-stage { order: 2; aspect-ratio: auto; height: 100%; }
+  .wa-head { height: 76px; }
+  /* Open body takes exactly what the three closed rows leave, so the list never changes height. */
+  .wa-body > div { display: flex; flex-direction: column; align-items: flex-start; }
+  .wa-row[data-on="true"] .wa-body { grid-template-rows: 271px; }
+  .wa-body { grid-template-rows: 0px; }
+  .wa-text { padding-top: 10px; }
+  .wa-body > div > a { margin-top: auto; }
+}
+
+/* ── B: colour spread ── */
+.wb-card { --c: #18231b; --t: #f1ebe4; --m: #c3cabf; --s: #8d9142; --cta: #fff; --ctat: #212121; overflow: hidden; border-radius: 22px; background: #10110e; color: var(--t); }
+.wb-side { background: var(--c); transition: background-color 700ms var(--ease-out-quint); }
+.wb-card[data-tone="1"] { --c: #f1ebe4; --t: #18231b; --m: #3f4a41; --s: #5b6414; --cta: #18231b; --ctat: #f1ebe4; }
+.wb-card[data-tone="2"] { --c: #cdd9ca; --t: #18231b; --m: #36433a; --s: #5b6414; --cta: #18231b; --ctat: #f1ebe4; }
+.wb-card[data-tone="3"] { --c: #5b6414; --t: #fff; --m: #eef0dc; --s: #cdd9ca; }
+.wb-stage { position: relative; display: block; overflow: hidden; aspect-ratio: 4 / 3; }
+.wb-copy { display: flex; height: 100%; flex-direction: column; padding: 28px 24px; }
+.wb-kind { font: 600 15px/1 var(--font-sans); color: var(--m); }
+.wb-title { margin: 18px 0 20px; font: 600 clamp(30px, 9.4vw, 54px)/1 var(--font-display); letter-spacing: -0.03em; white-space: nowrap; }
+.wb-title i { font-style: normal; color: var(--s); }
+.wb-text { max-width: 32em; font: 400 18px/1.6 var(--font-sans); color: var(--m); text-wrap: pretty; }
+.wb-foot { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; margin-top: 28px; }
+.wb-fact { font: 400 15px/1.5 var(--font-sans); color: var(--m); }
+.wb-fact b { display: block; margin-bottom: 4px; font: 600 24px/1.2 var(--font-display); letter-spacing: -0.02em; color: var(--t); }
+.wb-cta { background: var(--cta); color: var(--ctat); }
+.wb-card a:focus-visible { outline-color: var(--t); }
+.wb-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 16px; margin-top: 28px; }
+.wb-tab { position: relative; display: flex; align-items: center; gap: 14px; padding-top: 16px; border-top: 1px solid var(--line); text-align: left; color: var(--fg-muted); transition: color 300ms; }
+.wb-tab:hover, .wb-tab[aria-selected="true"] { color: var(--fg); }
+.wb-thumb { position: relative; flex: none; width: 48px; height: 40px; overflow: hidden; border-radius: 8px; opacity: 0.6; transition: opacity 300ms; }
+.wb-tab:hover .wb-thumb, .wb-tab[aria-selected="true"] .wb-thumb { opacity: 1; }
+.wb-name { font: 600 clamp(12px, 3.3vw, 16px)/1.2 var(--font-display); letter-spacing: -0.01em; }
+@media (max-width: 1023px) { .wb-card { display: flex; flex-direction: column-reverse; } }
+@media (min-width: 1024px) {
+  .wb-card { display: grid; grid-template-columns: 46fr 54fr; height: 580px; }
+  .wb-copy { padding: 48px 44px 44px 48px; }
+  .wb-title { font-size: clamp(38px, 3.75vw, 54px); margin: 22px 0 24px; }
+  .wb-foot { margin-top: auto; gap: 28px; }
+  .wb-stage { aspect-ratio: auto; height: 100%; }
+  .wb-stage .wv-media[data-slug="clientlens"] img { object-position: 100% 50%; }
+  .wb-tabs { grid-template-columns: repeat(4, 1fr); gap: 24px; }
+  .wb-thumb { width: 64px; height: 48px; }
+}
+@media (prefers-reduced-motion: reduce) { .wa *, .wb * { transition-duration: 1ms !important; } }
