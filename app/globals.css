@@ -290,7 +290,7 @@ body {
   .hit:not(:hover):not(:focus-within) .hit-mid { opacity: 0; transition-delay: 0s; transition-duration: 140ms; }
 }
 
-/* ── Selected Works: index + stage ───────────────────────────── */
+/* ── Selected Works: colour spread ───────────────────────────── */
 .works-layer { clip-path: inset(0 100% 0 0); transition: clip-path 0.8s cubic-bezier(0.77, 0, 0.18, 1), transform 1.1s var(--ease-out-quint); }
 .works-layer[data-state="in"] { clip-path: inset(0); z-index: 2; }
 .works-layer[data-state="out"] { clip-path: inset(0 0 0 100%); transform: scale(1.06); z-index: 1; }
@@ -298,7 +298,7 @@ body {
 @keyframes works-rise { from { opacity: 0; translate: 0 12px; } to { opacity: 1; translate: 0 0; } }
 /* The progress line is the autoplay timer: it fills while running, holds while paused, and rests full when autoplay is off. */
 .works-progress { width: 100%; opacity: 0.55; }
-.works-progress[data-run="true"] { width: 0; opacity: 1; animation: works-fill 2800ms linear forwards; animation-play-state: paused; }
+.works-progress[data-run="true"] { width: 0; opacity: 1; animation: works-fill 6500ms linear forwards; animation-play-state: paused; }
 [data-running="true"] .works-progress[data-run="true"] { animation-play-state: running; }
 @keyframes works-fill { to { width: 100%; } }
 @media (prefers-reduced-motion: reduce) {
@@ -307,6 +307,51 @@ body {
   .works-panel { animation: works-fade 0.2s linear both; }
   @keyframes works-fade { from { opacity: 0; } to { opacity: 1; } }
 }
+
+.ws-progress { position: absolute; left: 0; top: -1px; height: 2px; background: var(--accent-soft); }
+.ws-media { transition: transform 900ms var(--ease-out-quint); }
+.ws-media[data-slug="crm-agent"] { transform: scale(1.22); }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .ws-stage:hover .ws-media { transform: scale(1.03); }
+  .ws-stage:hover .ws-media[data-slug="crm-agent"] { transform: scale(1.26); }
+}
+
+/* The square Northstar cover has a tonal seam above the laptop; this fades it out. */
+.ws-stage .ws-media[data-slug="northstar"]::after { content: ""; position: absolute; inset: 0 0 auto; height: 26%; background: linear-gradient(#15180f 48%, transparent 82%); }
+.ws-card { --c: #18231b; --t: #f1ebe4; --m: #c3cabf; --s: #8d9142; --cta: #fff; --ctat: #212121; overflow: hidden; border-radius: 22px; background: #10110e; color: var(--t); }
+.ws-side { background: var(--c); transition: background-color 700ms var(--ease-out-quint); }
+.ws-card[data-tone="1"] { --c: #f1ebe4; --t: #18231b; --m: #3f4a41; --s: #5b6414; --cta: #18231b; --ctat: #f1ebe4; }
+.ws-card[data-tone="2"] { --c: #cdd9ca; --t: #18231b; --m: #36433a; --s: #5b6414; --cta: #18231b; --ctat: #f1ebe4; }
+.ws-card[data-tone="3"] { --c: #5b6414; --t: #fff; --m: #eef0dc; --s: #cdd9ca; }
+.ws-stage { position: relative; display: block; overflow: hidden; aspect-ratio: 4 / 3; }
+.ws-copy { display: flex; height: 100%; flex-direction: column; padding: 28px 24px; }
+.ws-kind { font: 600 15px/1 var(--font-sans); color: var(--m); }
+.ws-title { margin: 18px 0 20px; font: 600 clamp(30px, 9.4vw, 54px)/1 var(--font-display); letter-spacing: -0.03em; white-space: nowrap; }
+.ws-title i { font-style: normal; color: var(--s); }
+.ws-text { max-width: 32em; font: 400 18px/1.6 var(--font-sans); color: var(--m); text-wrap: pretty; }
+.ws-foot { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; margin-top: 28px; }
+.ws-fact { font: 400 15px/1.5 var(--font-sans); color: var(--m); }
+.ws-fact b { display: block; margin-bottom: 4px; font: 600 24px/1.2 var(--font-display); letter-spacing: -0.02em; color: var(--t); }
+.ws-cta { background: var(--cta); color: var(--ctat); }
+.ws-card a:focus-visible { outline-color: var(--t); }
+.ws-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 16px; margin-top: 28px; }
+.ws-tab { position: relative; display: flex; align-items: center; gap: 14px; padding-top: 16px; border-top: 1px solid var(--line); text-align: left; color: var(--fg-muted); transition: color 300ms; }
+.ws-tab:hover, .ws-tab[aria-selected="true"] { color: var(--fg); }
+.ws-thumb { position: relative; flex: none; width: 48px; height: 40px; overflow: hidden; border-radius: 8px; opacity: 0.6; transition: opacity 300ms; }
+.ws-tab:hover .ws-thumb, .ws-tab[aria-selected="true"] .ws-thumb { opacity: 1; }
+.ws-name { font: 600 clamp(12px, 3.3vw, 16px)/1.2 var(--font-display); letter-spacing: -0.01em; }
+@media (max-width: 1023px) { .ws-card { display: flex; flex-direction: column-reverse; } }
+@media (min-width: 1024px) {
+  .ws-card { display: grid; grid-template-columns: 46fr 54fr; height: 580px; }
+  .ws-copy { padding: 48px 44px 44px 48px; }
+  .ws-title { font-size: clamp(38px, 3.75vw, 54px); margin: 22px 0 24px; }
+  .ws-foot { margin-top: auto; gap: 28px; }
+  .ws-stage { aspect-ratio: auto; height: 100%; }
+  .ws-stage .ws-media[data-slug="clientlens"] img { object-position: 100% 50%; }
+  .ws-tabs { grid-template-columns: repeat(4, 1fr); gap: 24px; }
+  .ws-thumb { width: 64px; height: 48px; }
+}
+@media (prefers-reduced-motion: reduce) { .ws * { transition-duration: 1ms !important; } }
 
 /* ───────── Case study: sticky tabs + depth (components/case) ───────── */
 ::view-transition-group(.case-ind) { animation-duration: 420ms; animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
