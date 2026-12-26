@@ -318,16 +318,15 @@ body {
 
 /* The square Northstar cover has a tonal seam above the laptop; this fades it out. */
 .ws-stage .ws-media[data-slug="northstar"]::after { content: ""; position: absolute; inset: 0 0 auto; height: 26%; background: linear-gradient(#15180f 48%, transparent 82%); }
-.ws-card { --c: #18231b; --t: #f1ebe4; --m: #c3cabf; --s: #8d9142; --cta: #fff; --ctat: #212121; overflow: hidden; border-radius: 22px; background: #10110e; color: var(--t); }
+.ws-card { --c: #18231b; --t: #f1ebe4; --m: #c3cabf; --cta: #fff; --ctat: #212121; overflow: hidden; border-radius: 22px; background: #10110e; color: var(--t); }
 .ws-side { background: var(--c); transition: background-color 700ms var(--ease-out-quint); }
-.ws-card[data-tone="1"] { --c: #f1ebe4; --t: #18231b; --m: #3f4a41; --s: #5b6414; --cta: #18231b; --ctat: #f1ebe4; }
-.ws-card[data-tone="2"] { --c: #cdd9ca; --t: #18231b; --m: #36433a; --s: #5b6414; --cta: #18231b; --ctat: #f1ebe4; }
-.ws-card[data-tone="3"] { --c: #5b6414; --t: #fff; --m: #eef0dc; --s: #cdd9ca; }
+.ws-card[data-tone="1"] { --c: #f1ebe4; --t: #18231b; --m: #3f4a41; --cta: #18231b; --ctat: #f1ebe4; }
+.ws-card[data-tone="2"] { --c: #cdd9ca; --t: #18231b; --m: #36433a; --cta: #18231b; --ctat: #f1ebe4; }
+.ws-card[data-tone="3"] { --c: #5b6414; --t: #fff; --m: #eef0dc; }
 .ws-stage { position: relative; display: block; overflow: hidden; aspect-ratio: 4 / 3; }
 .ws-copy { display: flex; height: 100%; flex-direction: column; padding: 28px 24px; }
 .ws-kind { font: 600 15px/1 var(--font-sans); color: var(--m); }
 .ws-title { margin: 18px 0 20px; font: 600 clamp(30px, 9.4vw, 54px)/1 var(--font-display); letter-spacing: -0.03em; white-space: nowrap; }
-.ws-title i { font-style: normal; color: var(--s); }
 .ws-text { max-width: 32em; font: 400 18px/1.6 var(--font-sans); color: var(--m); text-wrap: pretty; }
 .ws-foot { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; margin-top: 28px; }
 .ws-fact { font: 400 15px/1.5 var(--font-sans); color: var(--m); }

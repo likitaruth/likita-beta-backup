@@ -105,7 +105,7 @@ export function WorksSpread({ projects, ctaLabel }: { projects: readonly Project
       <div role="tabpanel" id={`${uid}p`} aria-labelledby={`${uid}t${index}`} className="ws-card" data-tone={index % 4}>
         <div className="ws-side"><div key={p.slug} className="ws-copy works-panel">
           <p className="ws-kind">{p.kind}</p>
-          <h3 className="ws-title"><i aria-hidden>/</i>{p.title}</h3>
+          <h3 className="ws-title">{p.title}</h3>
           <p className="ws-text">{p.blurb ?? p.description}</p>
           <div className="ws-foot">
             <p className="ws-fact"><b>{p.proof.lead}</b>{p.proof.rest}</p>

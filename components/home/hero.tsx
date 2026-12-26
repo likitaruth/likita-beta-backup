@@ -39,11 +39,11 @@ export function Hero() {
           <div className="hero-drift flex flex-col gap-8 xl:w-[min(836px,calc((min(100vw,1440px)_-_653px)*1.22))]">
             <div className="cq">
               <h1 className="t-display text-fg" aria-label="Product design">
-                <span aria-hidden className="mask-line block whitespace-nowrap leading-[1.0566] tracking-[-0.09em] text-[length:calc(100cqw/6.7)] xl:text-[length:calc(100cqw/7.8868)]">
-                  <span style={d(60)} className="intro-wipe block"><span className="text-accent">/</span>{hero.line1}</span>
+                <span aria-hidden className="mask-line block whitespace-nowrap leading-[1.0566] tracking-[-0.09em] text-[length:calc(100cqw/6.9)] xl:text-[length:calc(100cqw/7.8868)]">
+                  <span style={d(60)} className="intro-wipe block"><span className="mr-[0.2em] text-accent">/</span>{hero.line1}</span>
                 </span>
                 <span aria-hidden className="mask-line block whitespace-nowrap leading-[1.0492] tracking-[-0.09em] text-[length:calc(100cqw/5.82)] xl:text-[length:calc(100cqw/6.8525)]">
-                  <span style={d(140)} className="intro-wipe block">{hero.line2}<span className="text-accent">.</span></span>
+                  <span style={d(140)} className="intro-wipe block">{hero.line2}</span>
                 </span>
               </h1>
             </div>
